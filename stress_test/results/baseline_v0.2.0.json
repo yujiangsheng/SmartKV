@@ -1,0 +1,592 @@
+{
+  "e1_scale": {
+    "64": {
+      "rps": 532.4,
+      "p50_ms": 13.914167000000004,
+      "p95_ms": 24.395541999999992,
+      "p99_ms": 25.19474999999999,
+      "router_hit": 98.4,
+      "pool_hit": 81.3,
+      "cached_tok": 15632,
+      "loaded_mb": 6.7,
+      "bw_gbps": 5.0,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 1.8,
+          "nvme": 1.2,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 64
+      },
+      "wall_s": 0.12
+    },
+    "256": {
+      "rps": 214.9,
+      "p50_ms": 34.17358299999984,
+      "p95_ms": 77.74274999999997,
+      "p99_ms": 91.47483300000015,
+      "router_hit": 99.6,
+      "pool_hit": 97.1,
+      "cached_tok": 312874,
+      "loaded_mb": 150.3,
+      "bw_gbps": 18.2,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 8.0,
+          "nvme": 5.3,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 256
+      },
+      "wall_s": 1.19
+    },
+    "1024": {
+      "rps": 75.9,
+      "p50_ms": 93.15170800000061,
+      "p95_ms": 224.31537500000155,
+      "p99_ms": 288.7742919999994,
+      "router_hit": 99.9,
+      "pool_hit": 99.2,
+      "cached_tok": 5330511,
+      "loaded_mb": 2591.0,
+      "bw_gbps": 42.6,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 33.1,
+          "nvme": 23.5,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 1024
+      },
+      "wall_s": 13.48
+    }
+  },
+  "e2_concurrency": {
+    "1": {
+      "rps": 124.0,
+      "p50_ms": 7.49283400000067,
+      "p95_ms": 14.451874999998893,
+      "p99_ms": 17.528040999998495,
+      "router_hit": 99.8,
+      "pool_hit": 100.0,
+      "cached_tok": 1349195,
+      "loaded_mb": 658.8,
+      "bw_gbps": 61.8,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 18.1,
+          "nvme": 26.8,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 4.13
+    },
+    "4": {
+      "rps": 110.0,
+      "p50_ms": 33.98466600000205,
+      "p95_ms": 70.37008300000025,
+      "p99_ms": 87.68383299999982,
+      "router_hit": 99.8,
+      "pool_hit": 99.3,
+      "cached_tok": 1340862,
+      "loaded_mb": 652.4,
+      "bw_gbps": 33.5,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 17.6,
+          "nvme": 27.5,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 4.65
+    },
+    "8": {
+      "rps": 115.0,
+      "p50_ms": 60.15820800000071,
+      "p95_ms": 146.3875409999993,
+      "p99_ms": 185.75558400000247,
+      "router_hit": 99.8,
+      "pool_hit": 98.6,
+      "cached_tok": 1305475,
+      "loaded_mb": 632.9,
+      "bw_gbps": 30.6,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.5,
+          "nvme": 30.2,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 0.0,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 4.45
+    },
+    "16": {
+      "rps": 137.5,
+      "p50_ms": 56.4468749999989,
+      "p95_ms": 207.85316699999967,
+      "p99_ms": 1808.495875000002,
+      "router_hit": 93.6,
+      "pool_hit": 97.7,
+      "cached_tok": 1207826,
+      "loaded_mb": 579.4,
+      "bw_gbps": 12.0,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 5.5,
+          "nvme": 31.5,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 7.2,
+          "nvme": 4.4,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 7.8,
+          "nvme": 4.6,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "prefill-1": 212,
+        "node-0": 85,
+        "decode-1": 215
+      },
+      "wall_s": 3.72
+    },
+    "32": {
+      "rps": 85.2,
+      "p50_ms": 159.93429200000264,
+      "p95_ms": 1463.8135829999967,
+      "p99_ms": 2219.107375,
+      "router_hit": 80.7,
+      "pool_hit": 94.8,
+      "cached_tok": 951974,
+      "loaded_mb": 443.3,
+      "bw_gbps": 11.5,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 9.4,
+          "nvme": 34.3,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 11.2,
+          "nvme": 10.2,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 6.6,
+          "nvme": 9.2,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "decode-1": 113,
+        "prefill-1": 222,
+        "node-0": 177
+      },
+      "wall_s": 6.01
+    }
+  },
+  "e3_session_locality": {
+    "1": {
+      "rps": 35.9,
+      "p50_ms": 202.8902919999993,
+      "p95_ms": 473.7152089999981,
+      "p99_ms": 576.4035419999942,
+      "router_hit": 99.8,
+      "pool_hit": 99.3,
+      "cached_tok": 5219619,
+      "loaded_mb": 2536.5,
+      "bw_gbps": 46.0,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.0,
+          "nvme": 44.9,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 14.25
+    },
+    "4": {
+      "rps": 122.8,
+      "p50_ms": 56.266874999998606,
+      "p95_ms": 132.8352499999994,
+      "p99_ms": 170.4039580000014,
+      "router_hit": 99.8,
+      "pool_hit": 98.6,
+      "cached_tok": 1304010,
+      "loaded_mb": 631.8,
+      "bw_gbps": 28.6,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.4,
+          "nvme": 46.7,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 4.17
+    },
+    "16": {
+      "rps": 319.9,
+      "p50_ms": 22.197708000000205,
+      "p95_ms": 47.266624999998896,
+      "p99_ms": 62.57883300000344,
+      "router_hit": 99.8,
+      "pool_hit": 95.6,
+      "cached_tok": 338079,
+      "loaded_mb": 161.3,
+      "bw_gbps": 12.3,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 8.9,
+          "nvme": 50.1,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 1.6
+    },
+    "64": {
+      "rps": 423.2,
+      "p50_ms": 17.069542000001547,
+      "p95_ms": 34.85924999999668,
+      "p99_ms": 45.10250000000582,
+      "router_hit": 99.8,
+      "pool_hit": 73.1,
+      "cached_tok": 90859,
+      "loaded_mb": 37.8,
+      "bw_gbps": 3.4,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 2.2,
+          "nvme": 50.1,
+          "distributed": 0.0
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.0
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.0
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 1.21
+    }
+  },
+  "e4_capacity": {
+    "16": {
+      "rps": 114.4,
+      "p50_ms": 62.37204099999616,
+      "p95_ms": 148.2280419999995,
+      "p99_ms": 199.3354580000002,
+      "router_hit": 99.8,
+      "pool_hit": 98.6,
+      "cached_tok": 1305637,
+      "loaded_mb": 633.1,
+      "bw_gbps": 33.1,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.0,
+          "nvme": 51.4,
+          "distributed": 0.2
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.2
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.2
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 4.48
+    },
+    "64": {
+      "rps": 110.3,
+      "p50_ms": 65.07041700000116,
+      "p95_ms": 157.00837499998954,
+      "p99_ms": 194.80270799999744,
+      "router_hit": 99.8,
+      "pool_hit": 98.6,
+      "cached_tok": 1305785,
+      "loaded_mb": 632.7,
+      "bw_gbps": 30.3,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.7,
+          "nvme": 52.6,
+          "distributed": 0.2
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.2
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.2
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 4.65
+    },
+    "256": {
+      "rps": 102.2,
+      "p50_ms": 70.5805830000088,
+      "p95_ms": 158.7618329999998,
+      "p99_ms": 198.45479100000318,
+      "router_hit": 99.8,
+      "pool_hit": 98.6,
+      "cached_tok": 1304735,
+      "loaded_mb": 632.3,
+      "bw_gbps": 30.0,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.2,
+          "nvme": 53.5,
+          "distributed": 0.2
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.2
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.2
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 5.01
+    }
+  },
+  "e5_transport": {
+    "rdma": {
+      "rps": 102.1,
+      "p50_ms": 72.0809580000008,
+      "p95_ms": 159.63854100000674,
+      "p99_ms": 201.42812499999252,
+      "router_hit": 99.8,
+      "pool_hit": 98.6,
+      "cached_tok": 1305683,
+      "loaded_mb": 632.7,
+      "bw_gbps": 349.1,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.4,
+          "nvme": 54.3,
+          "distributed": 0.2
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.2
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.2
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 5.01
+    },
+    "nvlink": {
+      "rps": 96.3,
+      "p50_ms": 73.75700000000052,
+      "p95_ms": 166.65683299999046,
+      "p99_ms": 207.10629100000233,
+      "router_hit": 99.8,
+      "pool_hit": 98.5,
+      "cached_tok": 1305363,
+      "loaded_mb": 631.8,
+      "bw_gbps": 2811.4,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.5,
+          "nvme": 55.1,
+          "distributed": 0.2
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.2
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.2
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 5.32
+    },
+    "dualpath": {
+      "rps": 86.9,
+      "p50_ms": 84.6798329999956,
+      "p95_ms": 177.56929200000116,
+      "p99_ms": 233.15524999999582,
+      "router_hit": 99.8,
+      "pool_hit": 98.5,
+      "cached_tok": 1304561,
+      "loaded_mb": 632.1,
+      "bw_gbps": 28.4,
+      "tier_used_mb": {
+        "node-0": {
+          "memory": 16.5,
+          "nvme": 55.6,
+          "distributed": 0.2
+        },
+        "prefill-1": {
+          "memory": 0.0,
+          "nvme": 10.2,
+          "distributed": 0.2
+        },
+        "decode-1": {
+          "memory": 0.0,
+          "nvme": 9.2,
+          "distributed": 0.2
+        }
+      },
+      "inst_dist": {
+        "node-0": 512
+      },
+      "wall_s": 5.89
+    }
+  }
+}

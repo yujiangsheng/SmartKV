@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SmartKV 控制台</title>
+<style>
+  :root {
+    --bg: #0b0d13;
+    --panel: #14171f;
+    --panel-2: #1c2030;
+    --panel-3: #232839;
+    --border: #2a2f42;
+    --text: #e6e8ee;
+    --muted: #8a93a6;
+    --accent: #5eead4;
+    --accent-2: #818cf8;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --ok: #22c55e;
+    --info: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 13.5px; line-height: 1.55; }
+  header { display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--panel);
+    position: sticky; top: 0; z-index: 10; }
+  header h1 { margin: 0; font-size: 16px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 8px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--panel-2); color: var(--muted); margin-left: 8px;
+    border: 1px solid var(--border); }
+  .badge.ok { color: var(--ok); border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.08); }
+  .badge.warn { color: var(--warn); border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.08); }
+  header .actions { display: flex; gap: 8px; align-items: center; }
+  header .actions button { white-space: nowrap; width: auto; }
+  nav.tabs { display: flex; gap: 0; padding: 0 18px; background: var(--panel);
+    border-bottom: 1px solid var(--border); }
+  nav.tabs button { background: transparent; border: 0; border-bottom: 2px solid transparent;
+    color: var(--muted); padding: 10px 16px; cursor: pointer; font-size: 13px;
+    font-family: inherit; }
+  nav.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  main { padding: 14px 18px; }
+
+  .grid-2 { display: grid; grid-template-columns: 320px 1fr 380px; gap: 14px; }
+  .grid-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 12px; }
+  .grid-stress { display: grid; grid-template-columns: 320px 1fr; gap: 14px; }
+
+  .panel { background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px; overflow: hidden; }
+  .panel.scroll { overflow: auto; max-height: calc(100vh - 200px); }
+  .panel h2 { margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--muted); }
+  .panel h3 { margin: 12px 0 6px; font-size: 13px; color: var(--text); }
+
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+  select, input, textarea, button {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 10px; font-size: 13px; width: 100%;
+    font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  button { cursor: pointer; transition: background .15s, border-color .15s; }
+  button:hover { background: var(--panel-3); }
+  button.primary { background: var(--accent); color: #0b1116; border-color: var(--accent);
+    font-weight: 600; }
+  button.primary:hover { background: #7ff3df; }
+  button.warn { background: transparent; color: var(--warn); border-color: var(--warn); }
+  button.warn:hover { background: rgba(245,158,11,.1); }
+  button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+  button.danger:hover { background: rgba(239,68,68,.12); }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .row .grow0 { flex: 0 0 auto; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px;
+    background: var(--panel-2); color: var(--muted); font-size: 11px;
+    border: 1px solid var(--border); margin: 0 4px 4px 0; }
+  .pill.ok { color: var(--ok); border-color: rgba(34,197,94,.3); }
+  .pill.warn { color: var(--warn); border-color: rgba(245,158,11,.3); }
+  .pill.acc { color: var(--accent); border-color: rgba(94,234,212,.3); }
+  .pill.info { color: var(--info); border-color: rgba(56,189,248,.3); }
+
+  #chatPanel { display: flex; flex-direction: column; min-height: 70vh; }
+  #messages { flex: 1; overflow: auto; padding-right: 4px; min-height: 200px; }
+  .msg { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--border); }
+  .msg.user { background: rgba(129,140,248,.08); border-color: rgba(129,140,248,.3); }
+  .msg.assistant { background: rgba(94,234,212,.06); border-color: rgba(94,234,212,.25); }
+  .msg.system { background: rgba(245,158,11,.06); border-color: rgba(245,158,11,.25); color: var(--warn); }
+  .msg .who { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .msg .text { white-space: pre-wrap; }
+  .msg .meta { font-size: 11px; color: var(--muted); margin-top: 8px;
+    border-top: 1px dashed var(--border); padding-top: 6px; }
+
+  pre { margin: 0; padding: 10px; background: var(--panel-2);
+    border-radius: 6px; font-size: 11.5px; line-height: 1.5;
+    white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto;
+    border: 1px solid var(--border); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; }
+  .kv .k { color: var(--muted); }
+  .small { font-size: 11px; color: var(--muted); }
+  .sep { height: 1px; background: var(--border); margin: 12px 0; }
+
+  .skill { padding: 14px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel); display: flex; flex-direction: column; gap: 6px; }
+  .skill .head { display: flex; align-items: center; gap: 8px; }
+  .skill .icon { font-size: 22px; }
+  .skill .title { font-weight: 600; }
+  .skill .sum { color: var(--muted); font-size: 12.5px; }
+  .skill .mods { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; color: var(--accent-2); }
+
+  .tier-bar { margin: 6px 0; }
+  .tier-bar .lbl { display: flex; justify-content: space-between; font-size: 11px;
+    color: var(--muted); margin-bottom: 2px; }
+  .tier-bar .bar { height: 6px; background: var(--panel-3); border-radius: 3px;
+    overflow: hidden; border: 1px solid var(--border); }
+  .tier-bar .bar > span { display: block; height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    gap: 8px; margin: 8px 0; }
+  .metric { background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; }
+  .metric .v { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .metric .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .metric.warn .v { color: var(--warn); }
+  .metric.info .v { color: var(--info); }
+  .metric.ok .v { color: var(--ok); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; }
+
+  .spin { display: inline-block; width: 10px; height: 10px;
+    border: 2px solid var(--muted); border-top-color: var(--accent);
+    border-radius: 50%; animation: r 1s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes r { to { transform: rotate(360deg); } }
+
+  .footer { font-size: 11px; color: var(--muted); margin-top: 14px; text-align: center; }
+  .hidden { display: none !important; }
+
+  .modelbar { display: flex; gap: 8px; align-items: center;
+    padding: 10px 18px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+    flex-wrap: wrap; }
+  .modelbar label { margin: 0; min-width: auto; }
+  .modelbar select, .modelbar input { width: auto; min-width: 220px; }
+  .modelbar .grow { flex: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>SmartKV</strong>
+    <span class="sub">加速 LLM 推理 · 改善长程记忆</span>
+    <span class="badge" id="status">未初始化</span>
+    <span class="badge" id="modelBadge">model: -</span>
+  </div>
+  <div class="actions">
+    <button id="btnDemo" class="warn" title="在内嵌 EchoBackend 上运行一轮集群路由演示，无需 Ollama">运行路由演示</button>
+    <button id="btnExit" class="danger" title="终止 Web 服务">退出服务</button>
+  </div>
+</header>
+
+<div class="modelbar">
+  <label>Ollama:</label>
+  <input id="ollamaHost" readonly style="min-width:180px;" />
+  <label>模型:</label>
+  <select id="modelSel"><option>加载中...</option></select>
+  <button id="btnRefresh" class="grow0" style="width:auto;">刷新</button>
+  <button id="btnInit" class="primary" style="width:auto;">应用并初始化 Agent</button>
+  <span class="grow"></span>
+  <span class="small" id="modelHint">在此选择本地 Ollama 模型，再点「应用并初始化」即可激活对话与压测（current 模式）。</span>
+</div>
+
+<nav class="tabs">
+  <button data-tab="skills" class="active">技能总览</button>
+  <button data-tab="chat">对话演示</button>
+  <button data-tab="stress">压力测试</button>
+  <button data-tab="cluster">集群状态</button>
+</nav>
+
+<main>
+
+<section data-pane="skills">
+  <div id="skillsGrid" class="grid-skills"></div>
+  <div class="footer">每张卡片对应一个核心能力 · 详情见 <code>docs/skills.md</code></div>
+</section>
+
+<section data-pane="chat" class="hidden">
+  <div class="grid-2">
+    <div class="panel">
+      <h2>会话设置</h2>
+      <div class="small">模型选择已上移到顶部全局栏。</div>
+      <label>System Prompt</label>
+      <textarea id="sysPrompt">你是一名资深 LLM 系统工程师，回答简洁、要点化。</textarea>
+      <div class="sep"></div>
+      <label>Session ID</label>
+      <input id="sessionId" value="session-A" />
+      <label>max_tokens</label>
+      <input id="maxTokens" type="number" value="200" min="1" max="4096" />
+      <label>temperature</label>
+      <input id="temp" type="number" value="0.7" step="0.1" min="0" max="2" />
+      <div class="sep"></div>
+      <div class="small">
+        默认 Tier：RAM 2GB · NVMe 32GB · 分布式 1TB<br/>
+        传输：DualPath(NVLink 900Gbps×4 + RDMA 400Gbps)
+      </div>
+    </div>
+
+    <div class="panel" id="chatPanel">
+      <h2>对话</h2>
+      <div id="messages"></div>
+      <div style="margin-top:10px;">
+        <textarea id="userInput" placeholder="输入消息后按 Cmd/Ctrl+Enter 发送..."></textarea>
+        <div class="row" style="margin-top:6px;">
+          <button id="btnClear">新会话</button>
+          <button id="btnSend" class="primary">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel scroll">
+      <h2>本轮路由 / KV 详情</h2>
+      <div id="lastRouting" class="kv"></div>
+      <div class="sep"></div>
+      <h2>Cluster JSON</h2>
+      <pre id="clusterJsonChat">（尚无数据）</pre>
+    </div>
+  </div>
+</section>
+
+<section data-pane="stress" class="hidden">
+  <div class="grid-stress">
+    <div class="panel">
+      <h2>测试参数</h2>
+      <label>后端模式</label>
+      <select id="stMode">
+        <option value="mock" selected>Mock (快, 不依赖 Ollama)</option>
+        <option value="current">Current (使用已初始化的真实模型)</option>
+      </select>
+      <label>总请求数</label>
+      <input id="stTotal" type="number" value="64" min="1" max="2000" />
+      <label>并发</label>
+      <input id="stConc" type="number" value="8" min="1" max="128" />
+      <label>会话数 (越少越易命中)</label>
+      <input id="stSessions" type="number" value="4" min="1" max="64" />
+      <label>每请求 max_tokens</label>
+      <input id="stMaxTok" type="number" value="32" min="1" max="2048" />
+      <div class="row" style="margin-top:10px;">
+        <button id="btnStress" class="primary">▶ 启动压测</button>
+      </div>
+      <div class="sep"></div>
+      <div class="small">
+        Mock 模式跑得很快（毫秒级），用于纯压 KV 池/路由器/传输模拟；<br/>
+        Current 模式调用真实 Ollama，吞吐受模型生成速度限制。
+      </div>
+    </div>
+
+    <div class="panel scroll">
+      <h2>测试结果</h2>
+      <div id="stStatus" class="small">尚未运行</div>
+      <div id="stMetrics" class="metrics"></div>
+      <h3>延迟分布 (ms)</h3>
+      <div id="stLatency"></div>
+      <h3>实例分发</h3>
+      <div id="stInstances"></div>
+      <h3>压测后集群快照</h3>
+      <pre id="stCluster">(无)</pre>
+      <h3>原始 JSON</h3>
+      <pre id="stRaw">(无)</pre>
+    </div>
+  </div>
+</section>
+
+<section data-pane="cluster" class="hidden">
+  <div class="panel">
+    <h2>实例与三层 KV Tier 占用</h2>
+    <div class="row" style="justify-content:flex-end;">
+      <button id="btnRefreshCluster" class="grow0">手动刷新</button>
+    </div>
+    <div id="clusterCards" style="margin-top:10px;"></div>
+    <div class="sep"></div>
+    <h2>路由演示结果</h2>
+    <div id="demoSummary" class="small">点击顶部「运行路由演示」按钮启动。</div>
+    <div id="demoTable"></div>
+    <details style="margin-top:8px;">
+      <summary class="small" style="cursor:pointer;">查看原始 JSON</summary>
+      <pre id="demoJson">(无)</pre>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const statusEl = $("status"), modelBadge = $("modelBadge");
+
+async function api(method, path, body) {
+  const opt = { method, headers: { "Content-Type": "application/json" } };
+  if (body !== undefined) opt.body = JSON.stringify(body);
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+function fmtBytes(n) {
+  if (!n) return "0 B";
+  const u = ["B","KB","MB","GB","TB"]; let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return n.toFixed(n >= 100 ? 0 : 1) + " " + u[i];
+}
+function setStatus(text, cls) {
+  statusEl.textContent = text;
+  statusEl.className = "badge " + (cls || "");
+}
+
+document.querySelectorAll("nav.tabs button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("nav.tabs button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+    document.querySelector("section[data-pane='" + b.dataset.tab + "']").classList.remove("hidden");
+    if (b.dataset.tab === "cluster") refreshCluster();
+  };
+});
+
+async function loadSkills() {
+  try {
+    const data = await api("GET", "/api/skills");
+    const grid = $("skillsGrid");
+    grid.innerHTML = "";
+    for (const s of data.skills) {
+      const div = document.createElement("div");
+      div.className = "skill";
+      div.innerHTML = `
+        <div class="head">
+          <div class="icon">${s.icon}</div>
+          <div class="title">${s.title}</div>
+        </div>
+        <div class="sum">${s.summary}</div>
+        <div class="mods">${s.modules.join(" · ")}</div>
+      `;
+      grid.appendChild(div);
+    }
+  } catch (e) {
+    $("skillsGrid").innerHTML = '<div class="small">加载技能列表失败: ' + e.message + '</div>';
+  }
+}
+
+async function refreshModels() {
+  const sel = $("modelSel");
+  sel.innerHTML = "<option>加载中...</option>";
+  try {
+    const data = await api("GET", "/api/models");
+    $("ollamaHost").value = data.ollama_host;
+    sel.innerHTML = "";
+    if (!data.available || !data.models.length) {
+      sel.innerHTML = '<option value="">未检测到本地模型</option>';
+      setStatus("Ollama 不可用", "warn"); return;
+    }
+    for (const m of data.models) {
+      const o = document.createElement("option");
+      o.value = m.name;
+      o.textContent = `${m.name}  (${fmtBytes(m.size)})`;
+      sel.appendChild(o);
+    }
+    if (data.current_model && data.models.some(m => m.name === data.current_model)) {
+      sel.value = data.current_model;
+      modelBadge.textContent = "model: " + data.current_model;
+      setStatus("已就绪", "ok");
+    } else {
+      // 优先选 qwen 系列里参数较小的版本，方便首次试用
+      const prefer = [
+        m => /qwen[\d.]*:?\d*b/i.test(m.name) && /:[1-9]b/i.test(m.name),
+        m => /qwen/i.test(m.name) && !/vl|coder|embed/i.test(m.name),
+        m => !/embed/i.test(m.name),
+      ];
+      for (const f of prefer) {
+        const p = data.models.find(f);
+        if (p) { sel.value = p.name; break; }
+      }
+    }
+  } catch (e) {
+    sel.innerHTML = '<option value="">加载失败</option>';
+    setStatus("Ollama 不可用", "warn");
+  }
+}
+async function initAgent() {
+  const model = $("modelSel").value;
+  if (!model) { alert("请选择一个模型"); return; }
+  setStatus("初始化中...", "warn");
+  try {
+    await api("POST", "/api/agent/init", { model, system_prompt: $("sysPrompt").value });
+    modelBadge.textContent = "model: " + model;
+    setStatus("已就绪", "ok");
+    appendSystem(`Agent 已初始化（模型 = ${model}）。`);
+    refreshCluster();
+  } catch (e) {
+    setStatus("初始化失败", "warn");
+    alert("初始化失败: " + e.message);
+  }
+}
+
+function appendMsg(role, text, meta) {
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  const who = role === "user" ? "你" : role === "assistant" ? "Assistant" : "系统";
+  const head = document.createElement("div"); head.className = "who"; head.textContent = who;
+  const body = document.createElement("div"); body.className = "text"; body.textContent = text;
+  div.appendChild(head); div.appendChild(body);
+  if (meta) {
+    const m = document.createElement("div");
+    m.className = "meta"; m.innerHTML = meta;
+    div.appendChild(m);
+  }
+  $("messages").appendChild(div);
+  $("messages").scrollTop = $("messages").scrollHeight;
+}
+function appendSystem(text) { appendMsg("system", text); }
+
+async function send() {
+  const msg = $("userInput").value.trim();
+  if (!msg) return;
+  $("userInput").value = "";
+  appendMsg("user", msg);
+  const ph = document.createElement("div"); ph.className = "msg assistant";
+  ph.innerHTML = '<div class="who">Assistant</div><div><span class="spin"></span>生成中...</div>';
+  $("messages").appendChild(ph);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  try {
+    const data = await api("POST", "/api/chat", {
+      session_id: $("sessionId").value || "default",
+      message: msg,
+      max_tokens: parseInt($("maxTokens").value, 10),
+      temperature: parseFloat($("temp").value),
+    });
+    ph.remove();
+    const meta = `
+      <span class="pill ${data.routing.cache_hit ? "acc" : ""}">→ ${data.routing.instance}</span>
+      <span class="pill">score ${data.routing.score}</span>
+      <span class="pill ${data.kv.cached_prefix_tokens > 0 ? "ok" : ""}">cached: ${data.kv.cached_prefix_tokens} tok</span>
+      <span class="pill">new: ${data.kv.new_tokens} tok</span>
+      <span class="pill info">bw: ${data.kv.transport_bw_gbps} Gbps</span>
+      <span class="pill">loaded: ${fmtBytes(data.kv.loaded_bytes)}</span>
+      <div class="small" style="margin-top:4px;">${data.routing.reason}</div>
+    `;
+    appendMsg("assistant", data.text, meta);
+    showRouting(data);
+    $("clusterJsonChat").textContent = JSON.stringify(data.cluster, null, 2);
+  } catch (e) {
+    ph.remove(); appendSystem("调用失败: " + e.message);
+  }
+}
+function showRouting(data) {
+  $("lastRouting").innerHTML = `
+    <div class="k">实例</div><div>${data.routing.instance} ${data.routing.cache_hit ? '<span class="pill ok">cache hit</span>' : ''}</div>
+    <div class="k">评分</div><div>${data.routing.score}</div>
+    <div class="k">原因</div><div class="small">${data.routing.reason}</div>
+    <div class="k">命中前缀</div><div>${data.kv.cached_prefix_tokens} tokens</div>
+    <div class="k">新生成</div><div>${data.kv.new_tokens} tokens</div>
+    <div class="k">KV 装载</div><div>${fmtBytes(data.kv.loaded_bytes)} @ ${data.kv.transport_bw_gbps} Gbps</div>
+    <div class="k">后端</div><div>${data.backend.model} (prompt ${data.backend.prompt_tokens} / completion ${data.backend.completion_tokens})</div>
+  `;
+}
+
+function tierBar(name, used, cap) {
+  const pct = cap > 0 ? Math.min(100, (used / cap) * 100) : 0;
+  return `
+    <div class="tier-bar">
+      <div class="lbl"><span>${name}</span>
+        <span>${fmtBytes(used)} / ${fmtBytes(cap)} (${pct.toFixed(1)}%)</span></div>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+    </div>`;
+}
+async function refreshCluster() {
+  try {
+    const j = await api("GET", "/api/cluster");
+    const wrap = $("clusterCards");
+    wrap.innerHTML = "";
+    if (!j.cluster || !Object.keys(j.cluster).length) {
+      wrap.innerHTML = '<div class="small">尚未初始化 Agent，请先到「对话演示」选择模型并点击应用。</div>';
+      return;
+    }
+    for (const [iid, c] of Object.entries(j.cluster)) {
+      const tiers = c.tiers || {};
+      const card = document.createElement("div");
+      card.className = "panel";
+      card.style.marginBottom = "10px";
+      const memT = tiers.memory || {used_bytes:0, capacity_bytes:0};
+      const nvT = tiers.nvme || {used_bytes:0, capacity_bytes:0};
+      const dsT = tiers.distributed || {used_bytes:0, capacity_bytes:0};
+      card.innerHTML = `
+        <h3>${iid}
+          <span class="pill info">${c.role || ''}</span>
+          <span class="pill">${c.address || ''}</span>
+          <span class="pill ${(c.hit_rate||0) > 0 ? "ok" : ""}">hit_rate ${((c.hit_rate||0)*100).toFixed(1)}%</span>
+          <span class="pill">in_flight ${c.in_flight||0}/${c.max_concurrent||0}</span>
+        </h3>
+        <div class="metrics">
+          <div class="metric"><div class="v">${c.hits_memory||0}</div><div class="l">RAM hits</div></div>
+          <div class="metric"><div class="v">${c.hits_nvme||0}</div><div class="l">NVMe hits</div></div>
+          <div class="metric"><div class="v">${c.hits_distributed||0}</div><div class="l">Distributed hits</div></div>
+          <div class="metric warn"><div class="v">${c.misses||0}</div><div class="l">misses</div></div>
+          <div class="metric info"><div class="v">${fmtBytes(c.bytes_promoted||0)}</div><div class="l">promoted</div></div>
+          <div class="metric"><div class="v">${fmtBytes(c.bytes_spilled||0)}</div><div class="l">spilled</div></div>
+        </div>
+        ${tierBar("RAM", memT.used_bytes, memT.capacity_bytes)}
+        ${tierBar("NVMe", nvT.used_bytes, nvT.capacity_bytes)}
+        ${tierBar("Distributed", dsT.used_bytes, dsT.capacity_bytes)}
+      `;
+      wrap.appendChild(card);
+    }
+  } catch (e) {
+    $("clusterCards").innerHTML = `<div class="small">${e.message}</div>`;
+  }
+}
+
+async function runStress() {
+  const btn = $("btnStress");
+  btn.disabled = true; btn.textContent = "压测中...";
+  $("stStatus").innerHTML = '<span class="spin"></span>正在执行压力测试...';
+  $("stMetrics").innerHTML = ""; $("stLatency").innerHTML = "";
+  $("stInstances").innerHTML = ""; $("stCluster").textContent = ""; $("stRaw").textContent = "";
+  try {
+    const cfg = {
+      backend_mode: $("stMode").value,
+      total_requests: parseInt($("stTotal").value, 10),
+      concurrency: parseInt($("stConc").value, 10),
+      num_sessions: parseInt($("stSessions").value, 10),
+      max_tokens: parseInt($("stMaxTok").value, 10),
+    };
+    const t0 = performance.now();
+    const j = await api("POST", "/api/stress", cfg);
+    const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+    const r = j.result;
+    $("stStatus").innerHTML =
+      `✓ 完成 (后端=${j.backend_mode}, 客户端耗时 ${elapsed}s) · `
+      + `${r.successes}/${r.total_requests} 成功`
+      + (r.failures ? ` · <span style="color:var(--danger)">${r.failures} 失败</span>` : "");
+    $("stMetrics").innerHTML = `
+      <div class="metric ok"><div class="v">${r.throughput_rps.toFixed(1)}</div><div class="l">吞吐 (req/s)</div></div>
+      <div class="metric"><div class="v">${r.latency_ms.avg.toFixed(1)}</div><div class="l">avg latency (ms)</div></div>
+      <div class="metric"><div class="v">${r.latency_ms.p50.toFixed(1)}</div><div class="l">p50 latency</div></div>
+      <div class="metric warn"><div class="v">${r.latency_ms.p95.toFixed(1)}</div><div class="l">p95 latency</div></div>
+      <div class="metric warn"><div class="v">${r.latency_ms.p99.toFixed(1)}</div><div class="l">p99 latency</div></div>
+      <div class="metric ok"><div class="v">${(r.cache_hit_rate*100).toFixed(1)}%</div><div class="l">cache hit rate</div></div>
+      <div class="metric info"><div class="v">${r.cached_tokens_total}</div><div class="l">cached tokens (累计)</div></div>
+      <div class="metric"><div class="v">${r.new_tokens_total}</div><div class="l">new tokens</div></div>
+      <div class="metric info"><div class="v">${fmtBytes(r.bytes_loaded_total)}</div><div class="l">KV 装载总量</div></div>
+      <div class="metric info"><div class="v">${r.aggregate_bandwidth_gbps.toFixed(1)}</div><div class="l">avg bandwidth (Gbps)</div></div>
+      <div class="metric"><div class="v">${r.total_time_s.toFixed(2)}s</div><div class="l">服务端 wall-time</div></div>
+    `;
+    $("stLatency").innerHTML = `
+      <table>
+        <tr><th>min</th><th>avg</th><th>p50</th><th>p95</th><th>p99</th><th>max</th></tr>
+        <tr><td>${r.latency_ms.min.toFixed(1)}</td>
+            <td>${r.latency_ms.avg.toFixed(1)}</td>
+            <td>${r.latency_ms.p50.toFixed(1)}</td>
+            <td>${r.latency_ms.p95.toFixed(1)}</td>
+            <td>${r.latency_ms.p99.toFixed(1)}</td>
+            <td>${r.latency_ms.max.toFixed(1)}</td></tr>
+      </table>`;
+    const totalSucc = Math.max(1, r.successes);
+    const distRows = Object.entries(r.instance_distribution)
+      .map(([k,v]) => `<tr><td>${k}</td><td>${v}</td>
+        <td>${(v/totalSucc*100).toFixed(1)}%</td></tr>`).join("");
+    $("stInstances").innerHTML = `
+      <table>
+        <tr><th>实例</th><th>承担请求数</th><th>占比</th></tr>
+        ${distRows || '<tr><td colspan="3" class="small">无</td></tr>'}
+      </table>`;
+    $("stCluster").textContent = JSON.stringify(r.cluster_after, null, 2);
+    $("stRaw").textContent = JSON.stringify(r, null, 2);
+  } catch (e) {
+    $("stStatus").innerHTML = '<span style="color:var(--danger)">失败: ' + e.message + "</span>";
+  } finally {
+    btn.disabled = false; btn.textContent = "▶ 启动压测";
+  }
+}
+
+async function runDemo() {
+  const btn = $("btnDemo");
+  btn.disabled = true; const old = btn.textContent; btn.textContent = "运行中...";
+  // 自动切换到集群状态 tab，让用户立刻看到结果
+  const tabBtn = document.querySelector("nav.tabs button[data-tab='cluster']");
+  if (tabBtn) tabBtn.click();
+  $("demoSummary").innerHTML = '<span class="spin"></span>正在运行路由演示...';
+  $("demoTable").innerHTML = "";
+  $("demoJson").textContent = "";
+  try {
+    const j = await api("POST", "/api/demo/routing");
+    const rows = (j.rounds || []).map((r, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td title="${r.question}">${r.question.length > 28 ? r.question.slice(0,28)+'…' : r.question}</td>
+        <td><span class="pill ${r.cached_tokens > 0 ? 'ok' : ''}">${r.instance}</span></td>
+        <td>${r.score}</td>
+        <td>${r.cached_tokens}</td>
+        <td>${r.new_tokens}</td>
+        <td>${r.transport_bw_gbps}</td>
+      </tr>`).join("");
+    $("demoTable").innerHTML = `
+      <table>
+        <tr><th>#</th><th>问题</th><th>路由到</th><th>评分</th>
+            <th>命中 tokens</th><th>新生成</th><th>带宽 Gbps</th></tr>
+        ${rows}
+      </table>`;
+    const cs = j.cross_session || {};
+    $("demoSummary").innerHTML =
+      `✓ 已完成 ${j.rounds.length} 轮同会话 + 1 轮跨会话 · `
+      + `跨会话路由=<span class="pill info">${cs.instance||'-'}</span>`
+      + ` 命中=${cs.cached_tokens||0} tokens`;
+    $("demoJson").textContent = JSON.stringify(j, null, 2);
+    refreshCluster();
+    appendSystem("已完成路由演示。");
+  } catch (e) {
+    $("demoSummary").innerHTML = '<span style="color:var(--danger)">失败: ' + e.message + '</span>';
+  } finally {
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+async function exitServer() {
+  if (!confirm("确定要终止 SmartKV Web 服务吗？")) return;
+  try { await api("POST", "/api/shutdown"); } catch (e) {}
+  setStatus("服务已退出", "warn");
+  document.body.innerHTML =
+    '<div style="text-align:center;padding:80px;color:#8a93a6;">' +
+    '<h2 style="color:#e6e8ee;">SmartKV 服务已关闭</h2>' +
+    '<p>可关闭此窗口。如需再次启动：<code>python -m smartkv.web</code></p></div>';
+}
+
+$("btnRefresh").onclick = refreshModels;
+$("btnInit").onclick = initAgent;
+$("btnSend").onclick = send;
+$("btnClear").onclick = () => {
+  $("messages").innerHTML = "";
+  $("sessionId").value = "session-" + Math.random().toString(36).slice(2,6);
+  appendSystem("已开启新会话: " + $("sessionId").value);
+};
+$("btnDemo").onclick = runDemo;
+$("btnExit").onclick = exitServer;
+$("btnStress").onclick = runStress;
+$("btnRefreshCluster").onclick = refreshCluster;
+$("userInput").addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); send(); }
+});
+
+loadSkills();
+refreshModels();
+</script>
+</body>
+</html>

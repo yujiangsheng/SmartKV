@@ -153,6 +153,7 @@ PYTHONPATH=. python3 examples/demo_chat.py           # 真实 Ollama 对话
 
 ## 📚 文档
 
+- [docs/intro_for_everyone.md](docs/intro_for_everyone.md) — **科普版**：外行也能看懂的 SmartKV 介绍
 - [docs/skills.md](docs/skills.md) — 智能体 8 项技能逐项详解（含压测）
 - [docs/architecture.md](docs/architecture.md) — 架构与数据流
 - [docs/api.md](docs/api.md) — Python API + REST API 速查
